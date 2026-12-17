@@ -4,12 +4,15 @@ USER root
 WORKDIR /app
 
 # Keep dependency installation cached when only application code changes.
-COPY requirements.txt ./
+COPY requirements.lock ./
 
-# Install into a virtual environment without copying pip into the runtime.
-RUN python -m venv --without-pip /opt/venv \
-    && python -m pip --python /opt/venv/bin/python install \
-        --no-cache-dir -r requirements.txt
+# Authenticate only during installation; keep credentials and pip out of runtime.
+RUN --mount=type=secret,id=chainguard_netrc,required=true \
+    python -m venv --without-pip /opt/venv \
+    && NETRC=/run/secrets/chainguard_netrc \
+       python -m pip --python /opt/venv/bin/python install \
+        --index-url https://libraries.cgr.dev/python/simple/ \
+        --no-cache-dir --require-hashes --only-binary=:all: -r requirements.lock
 
 FROM cgr.dev/70470d9c60e7260a9e5dacb71eeeb4cb27fe3ad3/python:3.11 AS runtime
 
@@ -29,5 +32,6 @@ USER 65532:65532
 
 EXPOSE 8000
 
-# The minimal runtime has no shell; start Python directly.
-ENTRYPOINT ["/opt/venv/bin/python", "app.py"]
+# Keep one worker while schema initialization happens during app import.
+ENTRYPOINT ["/opt/venv/bin/python", "-m", "gunicorn"]
+CMD ["--bind", "0.0.0.0:8000", "--workers", "1", "--access-logfile", "-", "--error-logfile", "-", "app:app"]

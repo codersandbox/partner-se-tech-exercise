@@ -3,6 +3,8 @@ services:
   web:
     build:
       context: ./app
+      secrets:
+        - chainguard_netrc
     ports:
       - "8000:8000"
     environment:
@@ -28,3 +30,7 @@ services:
 
 volumes:
   postgres_data:
+
+secrets:
+  chainguard_netrc:
+    file: ${HOME}/.netrc

@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="300" viewBox="0 0 1200 300" role="img" aria-labelledby="title desc">
+<title id="title">Application hardening: changes and dependencies</title>
+<desc id="desc">Step 1: fix the database driver URL, adopt Chainguard Python, remove tools and disable debug. Step 2: separate builder and minimal runtime, use shell-free startup and run nonroot. Step 3: authenticate to Libraries, install through Chainguard, lock dependency versions and hashes, upgrade vulnerable libraries and run Gunicorn. Solid arrows connect technical prerequisites within a step. Dashed arrows show optional migration sequence.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10Z" fill="#526b80"/></marker></defs>
+<style>text{font-family:Arial,Helvetica,sans-serif}.heading{font-size:17px;font-weight:700;fill:#18364b}.body{font-size:13px;fill:#40596c}.tag{font-size:11px;letter-spacing:1px;font-weight:700;fill:#28748c}.edge{fill:none;stroke:#526b80;stroke-width:1.6;marker-end:url(#arrow)}</style>
+<rect width="1200" height="300" rx="12" fill="#f5f8fc"/>
+
+<text x="22" y="27" class="heading">Application hardening · high-level change map</text>
+<rect x="18" y="44" width="338" height="218" rx="12" fill="white" stroke="#d5e0e9"/>
+<text x="36" y="69" class="tag">STEP 1</text>
+<text x="36" y="95" class="heading">Establish the baseline</text>
+<text x="36" y="126" class="body">Fix PostgreSQL driver URL</text>
+<text x="36" y="153" class="body">Adopt Chainguard Python 3.11-slim</text>
+<text x="36" y="180" class="body">Remove unused OS tools</text>
+<text x="36" y="207" class="body">Disable debug by default</text>
+<text x="36" y="242" class="body">Independent fixes; can be applied separately</text>
+<rect x="382" y="44" width="358" height="218" rx="12" fill="white" stroke="#d5e0e9"/>
+<text x="400" y="69" class="tag">STEP 2</text>
+<text x="400" y="95" class="heading">Separate build and runtime</text>
+<text x="400" y="126" class="body">3.11-dev builder + minimal 3.11 runtime</text>
+<path d="M410 136 V157" class="edge"/>
+<text x="400" y="180" class="body">Copy virtual environment; shell-free startup</text>
+<text x="400" y="218" class="body">Run as nonroot (UID 65532)</text>
+<text x="400" y="242" class="body">Nonroot execution can also be applied separately</text>
+<rect x="766" y="44" width="416" height="218" rx="12" fill="white" stroke="#d5e0e9"/>
+<text x="784" y="69" class="tag">STEP 3</text>
+<text x="784" y="95" class="heading">Secure dependency installation and serving</text>
+<text x="784" y="126" class="body">Libraries credentials + build secret</text>
+<path d="M794 136 V150" class="edge"/>
+<text x="784" y="171" class="body">Chainguard index → version and hash lock</text>
+<text x="784" y="197" class="body">Locked install with hash verification</text>
+<text x="784" y="225" class="body">Patch Flask / Requests / Gunicorn → run Gunicorn</text>
+<text x="784" y="245" class="body">Regenerate lock after dependency updates</text>
+<path d="M356 153 H382" class="edge" stroke-dasharray="4 4"/>
+<path d="M740 153 H766" class="edge" stroke-dasharray="4 4"/>
+<text x="22" y="286" class="body">Solid arrow: dependency · Dashed arrow: progression, not a prerequisite · Step 3 also works independently of Step 2</text>
+</svg>
