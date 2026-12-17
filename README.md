@@ -30,6 +30,14 @@ docker compose up --build
 
 Then open <http://localhost:8000>.
 
+Debug mode is disabled by default. To enable the debugger and automatic reload for local development:
+
+```bash
+FLASK_DEBUG=true docker compose up --build
+```
+
+You can also set `FLASK_DEBUG=true` in a local `.env` file. Accepted enabled values are `1`, `true`, `yes`, and `on` (case-insensitive). Keep debug mode disabled outside local development; disabling it does not replace Flask's development server with a production server.
+
 ## ⚠️ Chainguard Libraries Access
 
 **Configuring Python dependency installation to use Chainguard Libraries is a required part of this exercise.**

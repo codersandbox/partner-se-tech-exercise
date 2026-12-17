@@ -6,8 +6,9 @@ services:
     ports:
       - "8000:8000"
     environment:
-      DATABASE_URL: postgresql://postgres:postgres@db:5432/todos
+      DATABASE_URL: postgresql+psycopg2://postgres:postgres@db:5432/todos
       SECRET_KEY: not-so-secret
+      FLASK_DEBUG: "${FLASK_DEBUG:-false}"
     depends_on:
       - db
     volumes:
